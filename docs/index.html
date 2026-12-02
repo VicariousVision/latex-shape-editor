@@ -1,0 +1,84 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <title>LaTeX Shape Editor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Draw shapes and copy TikZ code for LaTeX.">
+  <link rel="stylesheet" href="assets/css/app.css">
+</head>
+<body>
+<header>
+  <h1>LaTeX Shape Editor</h1>
+  <span class="hint">Draw shapes, copy the TikZ code.</span>
+</header>
+<noscript>This editor needs JavaScript.</noscript>
+<main>
+  <aside id="tools" aria-label="Tools">
+    <h2>Tools</h2>
+    <button data-tool="select" class="tool active" title="Select (V)">Select</button>
+    <button data-tool="line" class="tool" title="Line (L)">Line</button>
+    <button data-tool="arrow" class="tool" title="Arrow (A)">Arrow</button>
+    <button data-tool="rect" class="tool" title="Box (R)">Box</button>
+    <button data-tool="circle" class="tool" title="Circle (C)">Circle</button>
+    <button data-tool="ellipse" class="tool" title="Ellipse (E)">Ellipse</button>
+    <button data-tool="polygon" class="tool" title="Polygon (P). Click points, double-click to finish">Polygon</button>
+    <button data-tool="text" class="tool" title="Text (T)">Text</button>
+
+    <h2>Properties</h2>
+    <label><input type="checkbox" id="p-stroke-on" checked> Outline</label>
+    <label>Colour <input type="color" id="p-stroke" value="#000000"></label>
+    <label><input type="checkbox" id="p-fill-on"> Fill</label>
+    <label>Colour <input type="color" id="p-fill" value="#4f9cf9"></label>
+    <label>Line width <input type="range" id="p-width" min="1" max="12" step="0.5" value="2"></label>
+    <label>Line style
+      <select id="p-dash"><option value="solid">Solid</option><option value="dashed">Dashed</option><option value="dotted">Dotted</option></select>
+    </label>
+    <label>Arrow heads
+      <select id="p-arrow"><option value="none">None</option><option value="end">End</option><option value="start">Start</option><option value="both">Both</option></select>
+    </label>
+    <label>Opacity <input type="range" id="p-opacity" min="0.1" max="1" step="0.05" value="1"></label>
+    <label>Corner radius <input type="range" id="p-corner" min="0" max="60" step="1" value="0"></label>
+    <label>Text <input type="text" id="p-text" placeholder="Label"></label>
+    <label><input type="checkbox" id="p-raw"> Text is raw LaTeX (e.g. $x^2$)</label>
+    <label>Font size <input type="range" id="p-font" min="8" max="64" step="1" value="16"></label>
+
+    <h2>Edit</h2>
+    <div class="row">
+      <button id="b-undo">Undo</button><button id="b-redo">Redo</button>
+    </div>
+    <div class="row">
+      <button id="b-front">To front</button><button id="b-back">To back</button>
+    </div>
+    <div class="row">
+      <button id="b-delete">Delete</button><button id="b-clear">Clear all</button>
+    </div>
+    <label><input type="checkbox" id="o-snap" checked> Snap to grid</label>
+  </aside>
+
+  <section id="canvas-wrap">
+    <div id="stage" style="width:800px;height:600px"></div>
+    <p class="hint">Grid: 1 square = 1 cm. Delete removes the selection. Enter or double-click finishes a polygon.</p>
+  </section>
+
+  <section id="code-panel">
+    <h2>LaTeX code</h2>
+    <div class="row">
+      <label><input type="radio" name="mode" value="snippet" checked> Snippet</label>
+      <label><input type="radio" name="mode" value="document"> Full document</label>
+    </div>
+    <textarea id="code" readonly spellcheck="false" aria-label="Generated TikZ code"></textarea>
+    <div class="row">
+      <button id="b-copy">Copy</button>
+      <button id="b-download">Download .tex</button>
+      <button id="b-save">Save drawing</button>
+      <button id="b-load">Load drawing</button>
+    </div>
+    <input type="file" id="f-load" accept="application/json" hidden>
+    <p id="status" class="hint" role="status"></p>
+  </section>
+</main>
+<script src="assets/vendor/konva.min.js"></script>
+<script type="module" src="assets/js/editor.js"></script>
+</body>
+</html>
